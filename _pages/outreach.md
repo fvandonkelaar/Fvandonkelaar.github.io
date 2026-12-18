@@ -53,7 +53,7 @@ author_profile: true
   .outreach-embed {
     min-width: 0;
     width: 100%;
-    max-width: 300px;
+    max-width: 325px;
     justify-self: center;
   }
   .outreach-video {
@@ -372,11 +372,11 @@ author_profile: true
 
   /* Respond to the article width, not the window width (AcademicPages has a sidebar). */
   @container outreach (min-width: 560px) {
-    .outreach-feature-grid { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 1rem; }
+    .outreach-feature-grid { grid-template-columns: minmax(0, 245px) minmax(0, 1fr); gap: 1rem; }
     .outreach-embed { justify-self: start; }
   }
   @container outreach (min-width: 760px) {
-    .outreach-feature-grid { grid-template-columns: minmax(0, 245px) minmax(0, 1fr); gap: 1.1rem; }
+    .outreach-feature-grid { grid-template-columns: minmax(0, 285px) minmax(0, 1fr); gap: 1.1rem; }
   }
   @container outreach (min-width: 680px) {
     .outreach-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -384,7 +384,7 @@ author_profile: true
   @container outreach (max-width: 430px) {
     .outreach-feature { padding: .8rem; }
     .outreach-feature-grid { gap: .75rem; }
-    .outreach-embed { max-width: 265px; }
+    .outreach-embed { max-width: 290px; }
   }
 </style>
 
