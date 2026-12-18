@@ -29,9 +29,14 @@ author_profile: true
     font-size: .94rem;
   }
 
-  /* Put the BBC video first, both visually and on smaller screens. */
-  .outreach-feature {
+  /* Featured media and public talks, with the BBC feature first. */
+  .outreach-features {
+    display: grid;
+    gap: 1.1rem;
     margin: .25rem 0 2.1rem;
+  }
+  .outreach-feature {
+    margin: 0;
     padding: clamp(.85rem, 2vw, 1.4rem);
     border: 1px solid var(--outreach-border);
     border-top: 4px solid var(--outreach-accent);
@@ -53,6 +58,21 @@ author_profile: true
     text-align: center;
   }
   .outreach-embed .twitter-tweet { margin: .2rem auto !important; }
+  .outreach-video {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #171c28;
+  }
+  .outreach-video iframe {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
   .outreach-embed-note {
     margin: .45rem .2rem .15rem !important;
     font-size: .74rem;
@@ -79,6 +99,12 @@ author_profile: true
     font-size: .91rem;
   }
 
+  .outreach-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: .75rem;
+  }
   .outreach-page .outreach-button {
     display: inline-block;
     padding: .68rem .9rem;
@@ -188,6 +214,7 @@ author_profile: true
   I hope to show that there's no single way to be a scientist
   (and yes, Comic Sans is still my font of choice!).</p>
 
+  <div class="outreach-features">
   <section class="outreach-feature" aria-labelledby="outreach-bbc-heading">
     <div class="outreach-feature-grid">
       <div class="outreach-embed" aria-label="BBC Stargazing video post">
@@ -206,11 +233,41 @@ author_profile: true
         <p>
           I joined Maggie Aderin-Pocock on the BBC's <em>The Sky at Night</em> to talk about the first clumpy galaxies, my simulations, and how being dyslexic shapes the way I approach science. 
         </p>
-        <a class="outreach-button" href="https://www.bbc.co.uk/programmes/m0032wv0" target="_blank" rel="noopener noreferrer">Watch the full episode &rarr;</a>
-        <a class="outreach-button" href="https://drive.google.com/file/d/1rSzSKQ05rFcqFnwNwZL6L92FAiYaAyau/view?usp=sharing" target="_blank" rel="noopener noreferrer">Only my science &rarr;</a>
+        <div class="outreach-actions">
+          <a class="outreach-button" href="https://www.bbc.co.uk/programmes/m0032wv0" target="_blank" rel="noopener noreferrer">Watch the full episode &rarr;</a>
+          <a class="outreach-button" href="https://drive.google.com/file/d/1rSzSKQ05rFcqFnwNwZL6L92FAiYaAyau/view?usp=sharing" target="_blank" rel="noopener noreferrer">Only my science &rarr;</a>
+        </div>
       </div>
     </div>
   </section>
+
+  <section class="outreach-feature" aria-labelledby="outreach-lecture-heading">
+    <div class="outreach-feature-grid">
+      <div class="outreach-embed">
+        <div class="outreach-video">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/1LA0miktPDc?start=247"
+            title="Clumpy galaxies in the early Universe — public lecture by Floor van Donkelaar"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen></iframe>
+        </div>
+      </div>
+
+      <div class="outreach-feature-copy">
+        <span class="outreach-eyebrow">University of Cambridge · December 2026</span>
+        <h2 id="outreach-lecture-heading">Clumpy galaxies in the early Universe</h2>
+        <p>
+          How do you build a galaxy? With the help of an IKEA manual, I explored how the first galaxies formed, why they were so clumpy, and what these clumps can tell us about galaxies and star clusters today in my public lecture at the Institute of Astronomy.
+        </p>
+        <div class="outreach-actions">
+          <a class="outreach-button" href="https://www.youtube.com/watch?v=1LA0miktPDc&amp;t=247s" target="_blank" rel="noopener noreferrer">Watch the full public lecture &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
 
   <section class="outreach-section" aria-labelledby="outreach-more-heading">
     <h2 id="outreach-more-heading">And more...</h2>
