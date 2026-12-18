@@ -32,12 +32,12 @@ author_profile: true
   /* Featured media and public talks, with the BBC feature first. */
   .outreach-features {
     display: grid;
-    gap: 1.1rem;
-    margin: .25rem 0 2.1rem;
+    gap: .85rem;
+    margin: .25rem 0 1.6rem;
   }
   .outreach-feature {
     margin: 0;
-    padding: clamp(.85rem, 2vw, 1.4rem);
+    padding: clamp(.65rem, 1.5vw, .95rem);
     border: 1px solid var(--outreach-border);
     border-top: 4px solid var(--outreach-accent);
     border-radius: 12px;
@@ -46,18 +46,24 @@ author_profile: true
   .outreach-feature-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 1.1rem;
-    align-items: start;
+    gap: .9rem;
+    align-items: center;
   }
   .outreach-embed {
     min-width: 0;
-    padding: .4rem;
+    width: 100%;
+    max-width: 315px;
+    justify-self: center;
+    padding: .3rem;
     border: 1px solid var(--outreach-border);
     border-radius: 9px;
     background: #fff;
     text-align: center;
   }
-  .outreach-embed .twitter-tweet { margin: .2rem auto !important; }
+  /* Request the narrow X embed directly instead of shrinking its controls. */
+  .outreach-embed--x { max-width: 268px; }
+  .outreach-embed .twitter-tweet { margin: .2rem auto !important; max-width: 100% !important; }
+  .outreach-embed .twitter-tweet-rendered { max-width: 100% !important; }
   .outreach-video {
     position: relative;
     aspect-ratio: 16 / 9;
@@ -90,12 +96,12 @@ author_profile: true
     text-transform: uppercase;
   }
   .outreach-feature h2 {
-    margin: 0 0 .75rem;
-    font-size: clamp(1.4rem, 2.6vw, 1.8rem);
-    line-height: 1.26;
+    margin: 0 0 .55rem;
+    font-size: clamp(1.18rem, 2.1vw, 1.45rem);
+    line-height: 1.25;
   }
   .outreach-feature-copy p {
-    margin-bottom: .95rem;
+    margin-bottom: .7rem;
     font-size: .91rem;
   }
 
@@ -195,7 +201,8 @@ author_profile: true
 
   /* Respond to the article width, not the window width (AcademicPages has a sidebar). */
   @container outreach (min-width: 580px) {
-    .outreach-feature-grid { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); }
+    .outreach-feature-grid { grid-template-columns: minmax(255px, min(38%, 315px)) minmax(0, 1fr); }
+    .outreach-embed { justify-self: start; }
   }
   @container outreach (min-width: 680px) {
     .outreach-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -217,9 +224,9 @@ author_profile: true
   <div class="outreach-features">
   <section class="outreach-feature" aria-labelledby="outreach-bbc-heading">
     <div class="outreach-feature-grid">
-      <div class="outreach-embed" aria-label="BBC Stargazing video post">
+      <div class="outreach-embed outreach-embed--x" aria-label="BBC Stargazing video post">
         <!-- X replaces this with the actual video post when embeds are permitted. -->
-        <blockquote class="twitter-tweet" data-dnt="true" data-theme="light" data-align="center">
+        <blockquote class="twitter-tweet" data-dnt="true" data-theme="light" data-align="center" data-width="250">
           <a href="https://x.com/BBCStargazing/status/2110687128791183636">Watch my BBC Stargazing clip on X</a>
         </blockquote>
         <p class="outreach-embed-note">
@@ -256,10 +263,10 @@ author_profile: true
       </div>
 
       <div class="outreach-feature-copy">
-        <span class="outreach-eyebrow">University of Cambridge · December 2026</span>
+        <span class="outreach-eyebrow">Public lecture · University of Cambridge · December 2026</span>
         <h2 id="outreach-lecture-heading">Clumpy galaxies in the early Universe</h2>
         <p>
-          How do you build a galaxy? With the help of an IKEA manual, I explored how the first galaxies formed, why they were so clumpy, and what these clumps can tell us about galaxies and star clusters today in my public lecture at the Institute of Astronomy.
+          How do you build a galaxy? With the help of an IKEA manual, I explored how the first galaxies formed, why they were so clumpy, and what these clumps can tell us about galaxies and star clusters today.
         </p>
         <div class="outreach-actions">
           <a class="outreach-button" href="https://www.youtube.com/watch?v=1LA0miktPDc&amp;t=247s" target="_blank" rel="noopener noreferrer">Watch the full public lecture &rarr;</a>
@@ -268,6 +275,7 @@ author_profile: true
     </div>
   </section>
   </div>
+
 
   <section class="outreach-section" aria-labelledby="outreach-more-heading">
     <h2 id="outreach-more-heading">And more...</h2>
