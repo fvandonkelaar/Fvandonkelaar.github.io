@@ -29,46 +29,37 @@ author_profile: true
     font-size: .94rem;
   }
 
-  /* Featured media and public talks, with the BBC feature first. */
+  /* A single, compact panel for media appearances and public talks. */
   .outreach-features {
-    display: grid;
-    gap: .85rem;
-    margin: .25rem 0 1.6rem;
+    margin: .45rem 0 1.2rem;
+    border: 1px solid var(--outreach-border);
+    border-radius: 10px;
+    background: #fff;
   }
   .outreach-feature {
     margin: 0;
-    padding: clamp(.65rem, 1.5vw, .95rem);
-    border: 1px solid var(--outreach-border);
-    border-top: 4px solid var(--outreach-accent);
-    border-radius: 12px;
-    background: var(--outreach-tint);
+    padding: .9rem;
+  }
+  .outreach-feature + .outreach-feature {
+    border-top: 1px solid var(--outreach-border);
   }
   .outreach-feature-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: .9rem;
+    gap: .8rem;
     align-items: center;
   }
   .outreach-embed {
     min-width: 0;
     width: 100%;
-    max-width: 315px;
+    max-width: 300px;
     justify-self: center;
-    padding: .3rem;
-    border: 1px solid var(--outreach-border);
-    border-radius: 9px;
-    background: #fff;
-    text-align: center;
   }
-  /* Request the narrow X embed directly instead of shrinking its controls. */
-  .outreach-embed--x { max-width: 268px; }
-  .outreach-embed .twitter-tweet { margin: .2rem auto !important; max-width: 100% !important; }
-  .outreach-embed .twitter-tweet-rendered { max-width: 100% !important; }
   .outreach-video {
     position: relative;
     aspect-ratio: 16 / 9;
     overflow: hidden;
-    border-radius: 6px;
+    border-radius: 7px;
     background: #171c28;
   }
   .outreach-video iframe {
@@ -79,30 +70,77 @@ author_profile: true
     height: 100%;
     border: 0;
   }
-  .outreach-embed-note {
-    margin: .45rem .2rem .15rem !important;
-    font-size: .74rem;
-    color: var(--outreach-muted);
-    line-height: 1.4 !important;
+  /* A reliable, lightweight alternative to X's often-blocked embed. */
+  .outreach-page .outreach-bbc-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .7rem;
+    aspect-ratio: 16 / 9;
+    padding: .65rem .8rem;
+    border-radius: 7px;
+    background: linear-gradient(125deg, #26344e 0%, #414e75 100%);
+    color: #fff;
+    text-decoration: none;
   }
-  .outreach-feature-copy { padding-top: .1rem; }
+  .outreach-page .outreach-bbc-preview:hover {
+    background: linear-gradient(125deg, #32435e 0%, #53618b 100%);
+    color: #fff;
+    text-decoration: none;
+  }
+  .outreach-bbc-play {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255,255,255,.65);
+    border-radius: 50%;
+    background: rgba(255,255,255,.10);
+  }
+  .outreach-bbc-play::after {
+    content: "";
+    display: block;
+    width: 0;
+    height: 0;
+    margin-left: 3px;
+    border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent;
+    border-left: 11px solid #fff;
+  }
+  .outreach-bbc-preview-copy { text-align: left; min-width: 0; }
+  .outreach-bbc-preview-copy strong {
+    display: block;
+    font-size: 1rem;
+    line-height: 1.2;
+    font-weight: 750;
+  }
+  .outreach-bbc-preview-copy small {
+    display: block;
+    margin-top: .35rem;
+    font-size: .73rem;
+    color: #e1e6f5;
+    line-height: 1.3;
+  }
+  .outreach-feature-copy { min-width: 0; }
   .outreach-eyebrow {
     display: block;
-    margin: 0 0 .5rem;
+    margin: 0 0 .25rem;
     color: var(--outreach-link);
-    font-size: .7rem;
+    font-size: .68rem;
     font-weight: 750;
-    letter-spacing: .09em;
+    letter-spacing: .055em;
     text-transform: uppercase;
   }
   .outreach-feature h2 {
-    margin: 0 0 .55rem;
-    font-size: clamp(1.18rem, 2.1vw, 1.45rem);
+    margin: 0 0 .35rem;
+    font-size: clamp(1.15rem, 1.8vw, 1.35rem);
     line-height: 1.25;
   }
   .outreach-feature-copy p {
-    margin-bottom: .7rem;
-    font-size: .91rem;
+    margin-bottom: .6rem;
+    font-size: .89rem;
+    line-height: 1.5;
   }
 
   .outreach-actions {
@@ -128,6 +166,95 @@ author_profile: true
     border-color: #526291;
     color: #fff;
     text-decoration: none;
+  }
+
+  .outreach-feature .outreach-button {
+    padding: .52rem .75rem;
+    font-size: .8rem;
+  }
+  .outreach-page .outreach-button--secondary {
+    color: var(--outreach-link);
+    background: #fff;
+    border-color: #bac2de;
+  }
+  .outreach-page .outreach-button--secondary:hover {
+    color: #526291;
+    background: var(--outreach-tint);
+    border-color: #6b79aa;
+  }
+
+  /* Public lectures: accessible accordion entries, newest first. */
+  .outreach-lectures {
+    margin: 0 0 1.9rem;
+  }
+  .outreach-lectures h2 {
+    margin: 0 0 .65rem;
+    font-size: 1.4rem;
+    line-height: 1.3;
+  }
+  .outreach-lecture {
+    border: 1px solid var(--outreach-border);
+    border-radius: 9px;
+    background: #fff;
+  }
+  .outreach-lecture + .outreach-lecture {
+    margin-top: .65rem;
+  }
+  .outreach-lecture > summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    list-style: none;
+    padding: .8rem .95rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color .15s ease;
+  }
+  .outreach-lecture > summary::-webkit-details-marker { display: none; }
+  .outreach-lecture > summary:hover,
+  .outreach-lecture[open] > summary {
+    background: var(--outreach-tint);
+  }
+  .outreach-lecture > summary:focus-visible {
+    outline: 3px solid var(--outreach-accent);
+    outline-offset: 2px;
+  }
+  .outreach-lecture > summary::after {
+    content: "";
+    flex: 0 0 auto;
+    width: .55rem;
+    height: .55rem;
+    margin: 0 .15rem .2rem 0;
+    border-right: 2px solid var(--outreach-link);
+    border-bottom: 2px solid var(--outreach-link);
+    transform: rotate(45deg);
+  }
+  .outreach-lecture[open] > summary::after {
+    transform: rotate(225deg);
+    margin-bottom: -.2rem;
+  }
+  .outreach-lecture-summary { min-width: 0; }
+  .outreach-lecture-title {
+    display: block;
+    font-size: 1.03rem;
+    font-weight: 750;
+    line-height: 1.35;
+  }
+  .outreach-lecture-meta {
+    display: block;
+    margin-top: .25rem;
+    color: var(--outreach-muted);
+    font-size: .76rem;
+    line-height: 1.4;
+  }
+  .outreach-lecture-content {
+    padding: .85rem .95rem;
+    border-top: 1px solid var(--outreach-border);
+  }
+  .outreach-lecture-content .outreach-button {
+    padding: .52rem .75rem;
+    font-size: .8rem;
   }
 
   /* Three cards in one row on desktop, stacking on smaller screens. */
@@ -200,16 +327,20 @@ author_profile: true
   .outreach-contact p { margin-bottom: .65rem; font-size: .9rem; }
 
   /* Respond to the article width, not the window width (AcademicPages has a sidebar). */
-  @container outreach (min-width: 580px) {
-    .outreach-feature-grid { grid-template-columns: minmax(255px, min(38%, 315px)) minmax(0, 1fr); }
+  @container outreach (min-width: 560px) {
+    .outreach-feature-grid { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 1rem; }
     .outreach-embed { justify-self: start; }
+  }
+  @container outreach (min-width: 760px) {
+    .outreach-feature-grid { grid-template-columns: minmax(0, 245px) minmax(0, 1fr); gap: 1.1rem; }
   }
   @container outreach (min-width: 680px) {
     .outreach-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @container outreach (max-width: 430px) {
-    .outreach-feature { padding: .7rem; }
-    .outreach-embed { padding: .2rem; }
+    .outreach-feature { padding: .8rem; }
+    .outreach-feature-grid { gap: .75rem; }
+    .outreach-embed { max-width: 265px; }
   }
 </style>
 
@@ -224,14 +355,17 @@ author_profile: true
   <div class="outreach-features">
   <section class="outreach-feature" aria-labelledby="outreach-bbc-heading">
     <div class="outreach-feature-grid">
-      <div class="outreach-embed outreach-embed--x" aria-label="BBC Stargazing video post">
-        <!-- X replaces this with the actual video post when embeds are permitted. -->
-        <blockquote class="twitter-tweet" data-dnt="true" data-theme="light" data-align="center" data-width="250">
-          <a href="https://x.com/BBCStargazing/status/2110687128791183636">Watch my BBC Stargazing clip on X</a>
-        </blockquote>
-        <p class="outreach-embed-note">
-          Video not showing? <a href="https://x.com/BBCStargazing/status/2110687128791183636" target="_blank" rel="noopener noreferrer">Watch the clip on X</a>.
-        </p>
+      <div class="outreach-embed">
+        <a class="outreach-bbc-preview"
+           href="https://x.com/BBCStargazing/status/2110687128791183636"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Watch my BBC Sky at Night clip on X">
+          <span class="outreach-bbc-play" aria-hidden="true"></span>
+          <span class="outreach-bbc-preview-copy">
+            <strong>The Sky at Night</strong>
+            <small>Watch the clip on X</small>
+          </span>
+        </a>
       </div>
 
       <div class="outreach-feature-copy">
@@ -242,40 +376,50 @@ author_profile: true
         </p>
         <div class="outreach-actions">
           <a class="outreach-button" href="https://www.bbc.co.uk/programmes/m0032wv0" target="_blank" rel="noopener noreferrer">Watch the full episode &rarr;</a>
-          <a class="outreach-button" href="https://drive.google.com/file/d/1rSzSKQ05rFcqFnwNwZL6L92FAiYaAyau/view?usp=sharing" target="_blank" rel="noopener noreferrer">Only my science &rarr;</a>
+          <a class="outreach-button outreach-button--secondary" href="https://drive.google.com/file/d/1rSzSKQ05rFcqFnwNwZL6L92FAiYaAyau/view?usp=sharing" target="_blank" rel="noopener noreferrer">Only my science &rarr;</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="outreach-feature" aria-labelledby="outreach-lecture-heading">
-    <div class="outreach-feature-grid">
-      <div class="outreach-embed">
-        <div class="outreach-video">
-          <iframe
-            src="https://www.youtube-nocookie.com/embed/1LA0miktPDc?start=247"
-            title="Clumpy galaxies in the early Universe — public lecture by Floor van Donkelaar"
-            loading="lazy"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen></iframe>
-        </div>
-      </div>
-
-      <div class="outreach-feature-copy">
-        <span class="outreach-eyebrow">Public lecture · University of Cambridge · December 2026</span>
-        <h2 id="outreach-lecture-heading">Clumpy galaxies in the early Universe</h2>
-        <p>
-          How do you build a galaxy? With the help of an IKEA manual, I explored how the first galaxies formed, why they were so clumpy, and what these clumps can tell us about galaxies and star clusters today.
-        </p>
-        <div class="outreach-actions">
-          <a class="outreach-button" href="https://www.youtube.com/watch?v=1LA0miktPDc&amp;t=247s" target="_blank" rel="noopener noreferrer">Watch the full public lecture &rarr;</a>
-        </div>
-      </div>
-    </div>
-  </section>
   </div>
 
+  <section class="outreach-lectures" aria-labelledby="outreach-lectures-heading">
+    <h2 id="outreach-lectures-heading">Public lectures</h2>
+
+    <!-- Add future lectures above this entry, newest first. Each details element is an expandable lecture. -->
+    <details class="outreach-lecture">
+      <summary>
+        <span class="outreach-lecture-summary">
+          <span class="outreach-lecture-title">Clumpy galaxies in the early Universe</span>
+          <span class="outreach-lecture-meta">Institute of Astronomy, University of Cambridge · <time datetime="2026-12-16">16 December 2026</time></span>
+        </span>
+      </summary>
+
+      <div class="outreach-lecture-content outreach-feature-grid">
+        <div class="outreach-embed">
+          <div class="outreach-video">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/1LA0miktPDc?start=247"
+              title="Clumpy galaxies in the early Universe — public lecture by Floor van Donkelaar"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen></iframe>
+          </div>
+        </div>
+
+        <div class="outreach-feature-copy">
+          <p>
+            How do you build a galaxy? With the help of an IKEA manual, I explored how the first galaxies formed, why they were so clumpy, and what these clumps can tell us about galaxies and star clusters today.
+          </p>
+          <div class="outreach-actions">
+            <a class="outreach-button" href="https://www.youtube.com/watch?v=1LA0miktPDc&amp;t=247s" target="_blank" rel="noopener noreferrer">Watch the full public lecture &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </details>
+  </section>
 
   <section class="outreach-section" aria-labelledby="outreach-more-heading">
     <h2 id="outreach-more-heading">And more...</h2>
