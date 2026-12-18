@@ -459,9 +459,6 @@ author_profile: true
           <p>
             How do you build a galaxy? With the help of an IKEA manual, I explored how the first galaxies formed, why they were so clumpy, and what these clumps can tell us about galaxies and star clusters today.
           </p>
-          <div class="outreach-actions">
-            <a class="outreach-button" href="https://www.youtube.com/watch?v=1LA0miktPDc&amp;t=247s" target="_blank" rel="noopener noreferrer">Watch the full public lecture &rarr;</a>
-          </div>
         </div>
       </article>
     </div>
