@@ -53,7 +53,7 @@ author_profile: true
   .outreach-embed {
     min-width: 0;
     width: 100%;
-    max-width: 325px;
+    max-width: 345px;
     justify-self: center;
   }
   .outreach-video {
@@ -372,11 +372,11 @@ author_profile: true
 
   /* Respond to the article width, not the window width (AcademicPages has a sidebar). */
   @container outreach (min-width: 560px) {
-    .outreach-feature-grid { grid-template-columns: minmax(0, 245px) minmax(0, 1fr); gap: 1rem; }
+    .outreach-feature-grid { grid-template-columns: minmax(0, 265px) minmax(0, 1fr); gap: 1rem; }
     .outreach-embed { justify-self: start; }
   }
   @container outreach (min-width: 760px) {
-    .outreach-feature-grid { grid-template-columns: minmax(0, 285px) minmax(0, 1fr); gap: 1.1rem; }
+    .outreach-feature-grid { grid-template-columns: minmax(0, 315px) minmax(0, 1fr); gap: 1.1rem; }
   }
   @container outreach (min-width: 680px) {
     .outreach-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -384,7 +384,7 @@ author_profile: true
   @container outreach (max-width: 430px) {
     .outreach-feature { padding: .8rem; }
     .outreach-feature-grid { gap: .75rem; }
-    .outreach-embed { max-width: 290px; }
+    .outreach-embed { max-width: 310px; }
   }
 </style>
 
@@ -457,7 +457,7 @@ author_profile: true
           <h3 id="outreach-lecture-2026-heading" class="outreach-lecture-title">Clumpy galaxies in the early Universe</h3>
           <span class="outreach-lecture-meta">Institute of Astronomy, University of Cambridge · <time datetime="2026-12-16">16 December 2026</time></span>
           <p>
-            How do you build a galaxy? With the help of an IKEA manual, I explored how the first galaxies formed, why they were so clumpy, and what these clumps can tell us about galaxies and star clusters today.
+            Why were early galaxies so clumpy, and what might those clumps become? I explored their origins and possible fates through JWST observations and computer simulations.
           </p>
         </div>
       </article>
