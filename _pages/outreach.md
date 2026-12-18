@@ -31,10 +31,11 @@ author_profile: true
 
   /* A single, compact panel for media appearances and public talks. */
   .outreach-features {
-    margin: .45rem 0 1.2rem;
-    border: 1px solid var(--outreach-border);
+    margin: .45rem 0 .8rem;
+    border: 1px solid #dedff0;
+    border-left: 3px solid var(--outreach-accent);
     border-radius: 10px;
-    background: #fff;
+    background: #f4f3fb;
   }
   .outreach-feature {
     margin: 0;
@@ -217,30 +218,45 @@ author_profile: true
   /* One dropdown for all public lectures; talks are listed newest first. */
   .outreach-lectures {
     margin: 0 0 1.9rem;
-    border: 1px solid var(--outreach-border);
+    border: 1px solid #dedff0;
+    border-left: 3px solid var(--outreach-accent);
     border-radius: 10px;
-    background: #fff;
+    background: #f4f3fb;
   }
   .outreach-lectures > summary {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: center;
-    gap: 1rem;
+    gap: .65rem;
     list-style: none;
     padding: .8rem .95rem;
     border-radius: 9px;
     cursor: pointer;
     transition: background-color .15s ease;
   }
-  .outreach-lectures > summary h2 {
-    margin: 0;
-    font-size: 1.3rem;
+  .outreach-lectures-title {
+    margin: 0 auto 0 0;
+    font-size: 1.18rem;
+    font-weight: 750;
     line-height: 1.35;
+  }
+  .outreach-lectures-toggle {
+    color: var(--outreach-link);
+    font-size: .78rem;
+    font-weight: 650;
+    white-space: nowrap;
+  }
+  .outreach-lectures-toggle--open { display: none; }
+  .outreach-lectures[open] .outreach-lectures-toggle--closed { display: none; }
+  .outreach-lectures[open] .outreach-lectures-toggle--open { display: inline; }
+  .outreach-lecture-list {
+    background: #fff;
+    border-radius: 0 0 9px 9px;
   }
   .outreach-lectures > summary::-webkit-details-marker { display: none; }
   .outreach-lectures > summary:hover,
   .outreach-lectures[open] > summary {
-    background: var(--outreach-tint);
+    background: #eeedf8;
   }
   .outreach-lectures[open] > summary {
     border-radius: 9px 9px 0 0;
@@ -414,7 +430,13 @@ author_profile: true
   </div>
 
   <details class="outreach-lectures">
-    <summary><h2 id="outreach-lectures-heading">Public lectures</h2></summary>
+    <summary>
+      <span class="outreach-lectures-title" id="outreach-lectures-heading">Public lectures</span>
+      <span class="outreach-lectures-toggle" aria-hidden="true">
+        <span class="outreach-lectures-toggle--closed">View talks</span>
+        <span class="outreach-lectures-toggle--open">Hide talks</span>
+      </span>
+    </summary>
 
     <div class="outreach-lecture-list" aria-labelledby="outreach-lectures-heading">
       <!-- Add future lectures above this article, newest first. -->
